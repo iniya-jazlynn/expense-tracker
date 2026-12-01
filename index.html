@@ -15,14 +15,14 @@
       </div>
       <div class="total-wrap">
         <span class="total-label">Total</span>
-        <span class="total-amount" id="total-amount">$0.00</span>
+        <span class="total-amount" id="total-amount">₹0.00</span>
       </div>
     </header>
 
     <form class="add-form" id="expense-form" autocomplete="off">
       <div class="input-group amount-group">
         <label class="sr-only" for="amount">Amount</label>
-        <span class="currency-prefix">$</span>
+        <span class="currency-prefix">₹</span>
         <input
           id="amount"
           name="amount"
@@ -30,6 +30,7 @@
           step="0.01"
           min="0.01"
           placeholder="0.00"
+          aria-label="Amount in Rupees"
           inputmode="decimal"
           required
         />
@@ -42,7 +43,7 @@
           name="description"
           type="text"
           maxlength="80"
-          placeholder="Coffee, groceries, rent..."
+          placeholder="Chai, groceries, metro..."
           required
         />
       </div>
@@ -59,6 +60,15 @@
       </div>
 
       <div class="input-group">
+        <label class="sr-only" for="payment-mode">Payment mode</label>
+        <select id="payment-mode" name="paymentMode" aria-label="Payment mode">
+          <option value="UPI">UPI</option>
+          <option value="Cash">Cash</option>
+          <option value="Card">Card</option>
+        </select>
+      </div>
+
+      <div class="input-group">
         <label class="sr-only" for="date">Date</label>
         <input id="date" name="date" type="date" required />
       </div>
@@ -67,6 +77,13 @@
     </form>
 
     <section class="controls" id="controls" hidden>
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="Search description..."
+        aria-label="Search expenses by description"
+      />
       <select id="filter-category" aria-label="Filter by category">
         <option value="all">All categories</option>
         <option value="Food">Food</option>
@@ -78,6 +95,11 @@
       <select id="filter-month" aria-label="Filter by month">
         <option value="all">All time</option>
       </select>
+    </section>
+
+    <section class="category-summary" id="category-summary" hidden aria-label="Category breakdown">
+      <div class="breakdown-bar" id="breakdown-bar"></div>
+      <div class="breakdown-pills" id="breakdown-pills"></div>
     </section>
 
     <section class="list-card">

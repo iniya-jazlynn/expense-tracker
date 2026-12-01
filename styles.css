@@ -16,6 +16,10 @@
   --radius: 10px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -36,7 +40,7 @@ body {
 }
 
 .container {
-  max-width: 620px;
+  max-width: 680px;
   margin: 0 auto;
   padding: 48px 20px 64px;
 }
@@ -83,13 +87,13 @@ body {
 
 .add-form {
   display: grid;
-  grid-template-columns: 110px 1fr auto auto auto;
+  grid-template-columns: 112px 1fr auto auto auto auto;
   gap: 8px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .input-group {
@@ -123,7 +127,7 @@ select {
 }
 
 .amount-group input {
-  padding-left: 22px;
+  padding-left: 24px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -153,8 +157,17 @@ select:focus {
 
 .controls {
   display: flex;
+  align-items: center;
   gap: 8px;
   margin-bottom: 12px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 140px;
+  height: 32px;
+  font-size: 0.8125rem;
+  background: var(--surface);
 }
 
 .controls select {
@@ -162,6 +175,56 @@ select:focus {
   height: 32px;
   font-size: 0.8125rem;
   background: var(--surface);
+}
+
+.category-summary {
+  margin-bottom: 12px;
+}
+
+.breakdown-bar {
+  display: flex;
+  height: 5px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--border);
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.breakdown-segment {
+  height: 100%;
+  min-width: 4px;
+}
+
+.breakdown-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.breakdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.breakdown-pill strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .list-card {
@@ -184,6 +247,18 @@ select:focus {
   gap: 12px;
   padding: 12px 14px;
   border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.expense-item:hover {
+  background: #fafaf8;
+}
+
+.expense-item.is-editing {
+  display: block;
+  cursor: default;
+  background: #fafaf8;
 }
 
 .expense-item:last-child {
@@ -203,8 +278,25 @@ select:focus {
 }
 
 .expense-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
   font-size: 0.8125rem;
   color: var(--muted);
+}
+
+.mode-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.01em;
 }
 
 .expense-right {
@@ -237,6 +329,64 @@ select:focus {
 .delete-btn:hover {
   background: #f3e8e7;
   color: var(--danger);
+}
+
+.edit-form {
+  display: grid;
+  grid-template-columns: 100px 1fr auto auto auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.edit-form input,
+.edit-form select {
+  height: 32px;
+  font-size: 0.8125rem;
+  background: var(--surface);
+}
+
+.edit-form .amount-group input {
+  padding-left: 20px;
+}
+
+.edit-form .currency-prefix {
+  left: 8px;
+  font-size: 0.8125rem;
+}
+
+.edit-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.mini-btn {
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mini-btn:hover {
+  background: var(--bg);
+}
+
+.mini-btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.mini-btn.primary:hover {
+  background: var(--accent-hover);
 }
 
 .empty-state {
@@ -272,7 +422,7 @@ select:focus {
   color: var(--danger);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .container {
     padding-top: 28px;
   }
@@ -288,5 +438,26 @@ select:focus {
 
   .add-btn {
     grid-column: 1 / -1;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .search-input {
+    flex: 1 1 100%;
+  }
+
+  .controls select {
+    flex: 1;
+  }
+
+  .edit-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .edit-form .edit-desc-group {
+    grid-column: 1 / -1;
+    order: -1;
   }
 }
